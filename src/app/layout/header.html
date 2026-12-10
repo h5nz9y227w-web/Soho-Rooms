@@ -1,0 +1,81 @@
+<div class="bar wrap">
+  <a class="brand" [routerLink]="i18n.path('')" [attr.aria-label]="site.name">
+    <img src="/brand/mark.webp" width="44" height="44" alt="" />
+    <span>{{ t().brand }}</span>
+  </a>
+
+  <nav class="links" [attr.aria-label]="t().nav.menu">
+    @for (item of nav(); track item.label) {
+      <a [routerLink]="item.link" [fragment]="item.fragment">{{ item.label }}</a>
+    }
+  </nav>
+
+  <div class="end">
+    <ul class="langs" aria-label="Language">
+      @for (l of langs; track l) {
+        <li>
+          <a
+            [routerLink]="i18n.switchTo(l)"
+            [attr.hreflang]="l"
+            [attr.lang]="l"
+            [attr.aria-current]="l === i18n.lang() ? 'true' : null"
+            (click)="pick(l)"
+            >{{ langLabel(l) }}</a
+          >
+        </li>
+      }
+    </ul>
+    <a class="call" [href]="site.phoneHref">
+      <app-icon name="phone" />
+      <span>{{ site.phoneDisplay }}</span>
+    </a>
+    <button class="burger" type="button" (click)="openMenu()" aria-haspopup="dialog">
+      <span class="lines" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="label">{{ t().nav.menu }}</span>
+    </button>
+  </div>
+</div>
+
+<dialog #menu class="menu" (click)="backdrop($event)" [attr.aria-label]="t().nav.menu">
+  <div class="panel">
+    <div class="top">
+      <ul class="langs">
+        @for (l of langs; track l) {
+          <li>
+            <a
+              [routerLink]="i18n.switchTo(l)"
+              [attr.hreflang]="l"
+              [attr.lang]="l"
+              [attr.aria-current]="l === i18n.lang() ? 'true' : null"
+              (click)="pick(l)"
+              >{{ langLabel(l) }}</a
+            >
+          </li>
+        }
+      </ul>
+      <button class="x" type="button" (click)="closeMenu()">
+        <span class="sr-only">{{ t().nav.close }}</span>
+        <app-icon name="close" />
+      </button>
+    </div>
+
+    <nav class="big">
+      <a [routerLink]="i18n.path('')">{{ t().nav.home }}</a>
+      @for (item of nav(); track item.label) {
+        <a [routerLink]="item.link" [fragment]="item.fragment" (click)="closeMenu()">{{ item.label }}</a>
+      }
+    </nav>
+
+    <div class="foot">
+      <p>{{ t().call }}</p>
+      <a class="phone" [href]="site.phoneHref">{{ site.phoneDisplay }}</a>
+      <p>{{ t().social }}</p>
+      <div class="social">
+        <a [href]="site.links.instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a [href]="site.links.facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a [href]="site.links.tiktok" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a [href]="site.links.airbnb" target="_blank" rel="noopener noreferrer">Airbnb</a>
+      </div>
+    </div>
+  </div>
+</dialog>

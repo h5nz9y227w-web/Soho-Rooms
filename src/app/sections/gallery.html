@@ -1,0 +1,40 @@
+<div class="wrap">
+  <header class="head">
+    <h2 class="display reveal">{{ t().gallery.title }}</h2>
+    <p class="count">{{ photos.length }}</p>
+  </header>
+
+  <ul class="grid">
+    @for (key of photos; track key; let i = $index) {
+      <li>
+        <button type="button" class="tile" (click)="open(i, $event)" [attr.aria-label]="t().gallery.open + ': ' + altMap[key]">
+          <app-photo [src]="key" sizes="(min-width: 1100px) 32vw, 50vw" />
+        </button>
+      </li>
+    }
+  </ul>
+</div>
+
+<dialog
+  #box
+  class="lightbox"
+  [attr.aria-label]="t().gallery.title"
+  (click)="onBackdrop($event)"
+  (keydown)="onKey($event)"
+  (close)="onClosed()"
+  (touchstart)="touchStart($event)"
+  (touchend)="touchEnd($event)"
+>
+  <figure (click)="onBackdrop($event)">
+    @if (isOpen()) {
+      <img [src]="full()" [alt]="alt()" [width]="dims().w" [height]="dims().h" decoding="async" />
+    }
+    <figcaption>
+      <span>{{ alt() }}</span>
+      <span class="n">{{ index() + 1 }} / {{ photos.length }}</span>
+    </figcaption>
+  </figure>
+  <button type="button" class="nav prev" (click)="step(-1)"><span class="sr-only">{{ t().gallery.prev }}</span><app-icon name="prev" /></button>
+  <button type="button" class="nav next" (click)="step(1)"><span class="sr-only">{{ t().gallery.next }}</span><app-icon name="next" /></button>
+  <button type="button" class="nav x" (click)="close()"><span class="sr-only">{{ t().gallery.close }}</span><app-icon name="close" /></button>
+</dialog>

@@ -1,0 +1,42 @@
+{
+  "name": "soho-rooms",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "images": "node scripts/optimize-images.mjs",
+    "build": "ng build && node scripts/postbuild.mjs && node scripts/verify.mjs",
+    "preview": "node scripts/preview.mjs",
+    "watch": "ng build --watch --configuration development"
+  },
+  "private": true,
+  "packageManager": "npm@10.9.8",
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/ssr": "^22.3.0",
+    "@fontsource-variable/noto-sans-georgian": "^5.3.2",
+    "@fontsource-variable/noto-serif-georgian": "^5.3.2",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource/prata": "^5.3.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@types/node": "^22.12.0",
+    "prettier": "^3.8.1",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.2"
+  },
+  "engines": {
+    "node": ">=22 <25"
+  }
+}
